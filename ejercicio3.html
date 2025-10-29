@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contador de Clicks con localStorage</title>
+</head>
+<body>
+
+    <a href="index.html"><button type="button">Ejercicio 1</button></a>
+    <a href="ejercicio2.html"><button type="button">Ejercicio 2</button></a>
+    <a href="ejercicio3.html"><button type="button">Ejercicio 3</button></a>
+    <a href="ejercicio4.html"><button type="button">Ejercicio 4</button></a><hr>
+
+    <div>
+        <div>Clicks acumulados:</div>
+        <div id="contador">0</div>
+        <button onclick="incrementar()">Hacer click</button>
+        <div class="alerta" id="alerta"></div>
+    </div>
+    <script>
+        // Constante para máximo seguro JS
+        const MAXIMO = Number.MAX_SAFE_INTEGER;
+        // Leer clicks almacenados o iniciar en 0
+        let clicks = Number(localStorage.getItem('contadorClicks')) || 0;
+
+        // Muestra inicial
+        document.getElementById('contador').innerText = clicks;
+
+        function incrementar() {
+            if (clicks >= MAXIMO) {
+                document.getElementById('alerta').innerText = "Ya no se pueden realizar más clicks";
+                return;
+            }
+            clicks++;
+            document.getElementById('contador').innerText = clicks;
+            localStorage.setItem('contadorClicks', clicks);
+            if (clicks >= MAXIMO) {
+                document.getElementById('alerta').innerText = "Ya no se pueden realizar más clicks";
+            } else {
+                document.getElementById('alerta').innerText = "";
+            }
+        }
+    </script>
+</body>
+</html>

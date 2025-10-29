@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Compresión de Cadenas DWEC03</title>
+</head>
+<body>
+
+    <a href="index.html"><button type="button">Ejercicio 1</button></a>
+    <a href="ejercicio2.html"><button type="button">Ejercicio 2</button></a>
+    <a href="ejercicio3.html"><button type="button">Ejercicio 3</button></a>
+    <a href="ejercicio4.html"><button type="button">Ejercicio 4</button></a><hr>
+
+    <h2>Compresión y Descompresión de Cadenas</h2>
+    <label for="cadena">Introduce la cadena:</label>
+    <textarea id="cadena" rows="2" placeholder="e.g. holaaaa mundo"></textarea>
+    <div class="row">
+        <button onclick="comprimir()">Codificar</button>
+        <button onclick="descomprimir()">Decodificar</button>
+    </div>
+    <div id="resultado"></div>
+
+    <script>
+    // Función de compresión
+    function comprimirCadena(cadena) {
+        if (/\d/.test(cadena)) {
+            throw new Error("La cadena no puede contener números.");
+        }
+        let resultado = "";
+        let i = 0;
+
+        while (i < cadena.length) {
+            let char = cadena[i];
+            if (char === " ") {
+                resultado += "?";
+                i++;
+                continue;
+            }
+            let cuenta = 1;
+            while (cadena[i + cuenta] === char) {
+                cuenta++;
+            }
+            resultado += (cuenta > 1 ? cuenta : "") + char;
+            i += cuenta;
+        }
+        return resultado;
+    }
+
+    // Función de descompresión
+    function descomprimirCadena(comprimida) {
+        let resultado = "";
+        let i = 0;
+        while (i < comprimida.length) {
+            // Detectar números, que pueden ser más de un dígito
+            let num = "";
+            while (i < comprimida.length && /\d/.test(comprimida[i])) {
+                num += comprimida[i];
+                i++;
+            }
+            let char = comprimida[i];
+            if (char === "?") {
+                resultado += " ";
+            } else {
+                resultado += char.repeat(num ? parseInt(num) : 1);
+            }
+            i++;
+        }
+        return resultado;
+    }
+
+    function comprimir() {
+        const entrada = document.getElementById("cadena").value;
+        let salida = "";
+        try {
+            salida = comprimirCadena(entrada);
+        } catch (error) {
+            salida = error.message;
+        }
+        document.getElementById("resultado").innerText = "Resultado: " + salida;
+    }
+
+    function descomprimir() {
+        const entrada = document.getElementById("cadena").value;
+        try {
+            const salida = descomprimirCadena(entrada);
+            document.getElementById("resultado").innerText = "Resultado: " + salida;
+        } catch (error) {
+            document.getElementById("resultado").innerText = error.message;
+        }
+    }
+    </script>
+</body>
+</html>

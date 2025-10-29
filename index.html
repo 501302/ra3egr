@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>DWEC03 - Ventana Fin de Año</title>
+</head>
+<body>
+
+    <a href="index.html"><button type="button">Ejercicio 1</button></a>
+    <a href="ejercicio2.html"><button type="button">Ejercicio 2</button></a>
+    <a href="ejercicio3.html"><button type="button">Ejercicio 3</button></a>
+    <a href="ejercicio4.html"><button type="button">Ejercicio 4</button></a><hr>
+
+  <h3>Crea la siguiente aplicación JavaScript: una página con un botón que al hacer click abre una ventana de tamaño 600 x 400. En la ventana se escribirá la frase "Hoy es dia/mes/año y faltan XX días para fin de año", siendo día, mes y año los actuales obtenidos a partir del objeto Date.</h3>
+  <button onclick="abrirVentana()">Abrir ventana con mensaje</button>
+
+  <script>
+    function abrirVentana() {
+      // Obtiene la fecha actual
+      const ahora = new Date();
+      const dia = ahora.getDate();
+      const mes = ahora.getMonth() + 1; // Los meses comienzan en 0
+      const año = ahora.getFullYear();
+
+      // Calcula días restantes para fin de año
+      const finAño = new Date(año, 11, 31); // 11 es diciembre
+      const msFaltan = finAño - ahora;
+      const diasFaltan = Math.ceil(msFaltan / (1000 * 60 * 60 * 24));
+
+      // Frase a mostrar
+      const mensaje = `Hoy es ${dia}/${mes}/${año} y faltan ${diasFaltan} días para fin de año`;
+
+      // Abre la ventana y escribe el mensaje centrado
+      const nuevaVentana = window.open(
+        "",
+        "VentanaFinAño",
+        "width=600,height=400"
+      );
+      nuevaVentana.document.write(`
+        <body style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial,sans-serif;">
+          <div style="font-size:1.5em;">${mensaje}</div>
+        </body>
+      `);
+    }
+  </script>
+</body>
+</html>
